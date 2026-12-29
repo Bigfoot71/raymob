@@ -22,15 +22,15 @@ int main(void) {
   SetTextureFilter(on_mov, TEXTURE_FILTER_POINT);
   SetTextureFilter(off_mov, TEXTURE_FILTER_POINT);
   
-  const int m  = (int)h/2;
-  const int bm = (int)m/3;
+  const float m  = h/2.0f;
+  const float bm = m/3.0f;
 
   // retangulos
   Rectangle botoes[4] = {
     {bm, m, bm, bm},          // cima
-    {bm, m + bm*2, bm, bm},   // baixo
-    {0, m + bm, bm, bm},      // esquerda
-    {bm*2, m + bm, bm, bm}    // direita
+    {bm, m + bm*2.0f, bm, bm},   // baixo
+    {0.0f, m + bm, bm, bm},      // esquerda
+    {bm*2.0f, m + bm, bm, bm}    // direita
   };
   while (!WindowShouldClose()) {
     bool ints[4] = {false};
@@ -52,13 +52,13 @@ int main(void) {
       ClearBackground(BLACK);
       // desenho mapa
       BeginMode2D(camera);
-        DrawRectangleRec((Rectangle){0, 0, 32, 32},BLUE);
+        DrawRectangleRec((Rectangle){0.0f, 0.0f, 32.0f, 32.0f},BLUE);
       EndMode2D();
 
       // desenho das ui
       for (int i = 0; i < 4; i++)
         DrawTexturePro(ints[i] ? on_mov : off_mov,
-          (Rectangle){16*i, 0, 16, 16}, botoes[i],
+          (Rectangle){16.0f*i, 0.0f, 16.0f, 16.0f}, botoes[i],
           (Vector2){0, 0}, 0.0f, WHITE);
     EndDrawing();
   }
