@@ -15,22 +15,23 @@ int main(void) {
 
   
   // Inputs
-  Texture2D __on_mov = LoadTexture("ui/moves/on.png");
-  Texture2D __off_mov = LoadTexture("ui/moves/off.png");
+  Texture2D on_mov = LoadTexture("ui/moves/on.png");
+  Texture2D off_mov = LoadTexture("ui/moves/off.png");
 
   
-  SetTextureFilter(__on_mov, TEXTURE_FILTER_POINT);
-  SetTextureFilter(__off_mov, TEXTURE_FILTER_POINT);
+  SetTextureFilter(on_mov, TEXTURE_FILTER_POINT);
+  SetTextureFilter(off_mov, TEXTURE_FILTER_POINT);
   
   const int m  = (int)h/2;
   const int bm = (int)m/3;
 
   // retangulos
-  Rectangle r_cima  = {bm, m, bm, bm};
-  Rectangle r_baixo = {bm, m + bm*2, bm, bm};
-  Rectangle r_esrq  = {0, m + bm, bm, bm};
-  Rectangle r_dire  = {bm*2, m + bm, bm, bm};
-
+  Rectangle botoes[4] = {
+    {bm, m, bm, bm},          // cima
+    {bm, m + bm*2, bm, bm},   // baixo
+    {0, m + bm, bm, bm},      // esquerda
+    {bm*2, m + bm, bm, bm}    // direita
+  };
   while (!WindowShouldClose()) {
     bool ints[4] = {false};
     if (GetTouchPointCount() > 0) {
