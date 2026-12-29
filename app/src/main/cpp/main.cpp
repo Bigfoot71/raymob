@@ -1,11 +1,11 @@
 #include "raymob.h"
-#define PASSOS_P 5;
+#define PASSOS_P 5
 int main(void) {
   InitWindow(0, 0, "CFarm | Economie");
   SetTargetFPS(60);
 
   // tela
-  const int w = GetScreemWidth(); //largura
+  const int w = GetScreenWidth(); //largura
   const int h = GetScreenHeight(); //largura
 
   // jogador + camera
@@ -42,15 +42,15 @@ int main(void) {
 
     Camera2D camera = {0};
     camera.target = acompanhar ? player_position : cam;
-    camera.offset = (Vector2){ w/2.0f, h/2.0f };
+    camera.offset = (Vector2D){ w/2.0f, h/2.0f };
     camera.rotation = .0f;
-    camera.zoom = 1.0f
+    camera.zoom = 1.0f;
 
     BeginDrawing();
-      ClearBackground(RAYBLACK);
+      ClearBackground(BLACK);
       // desenho mapa
       BeginMode2D(camera);
-        DrawRectangle((Rectangle){0, 0, 32, 32}, RAYBLUE);
+        DrawRectangle((Rectangle){0, 0, 32, 32},BLUE);
       EndMode2D();
 
       // desenho das ui
