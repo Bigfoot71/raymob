@@ -9,7 +9,7 @@ PlayerSprites::PlayerSprites(int h) {
   norm = (float)(h/12);
 }
 void PlayerSprites::desenhar(short dir, Vector2 pos, bool movi) {
-  Rectangle src = {16.0f*(movi ? (short)(GetTime()*8) % 4 : 0), 0.0f, 16.0f, 32.0f};
+  Rectangle src = {16.0f*(movi ? (short)(GetTime()*8) % 4 : 0), 0.0f, 32.0f, 64.0f};
   DrawTexturePro(
       dirs[dir],
       src,

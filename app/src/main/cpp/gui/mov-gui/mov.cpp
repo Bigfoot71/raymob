@@ -10,12 +10,12 @@ MoveClass::MoveClass(const int h) {
 
   const float m  = h/2.0f;      // meio
   const float pc = h/12.0f;     // grade de 2
-  const float bm = m/3.0f - pc; // separar botoes
+  const float bm = (m - pc)/3.0f; // separar botoes
   // retangulos
-  botoes[0] = {pc + bm,      m - pc,           bm, bm}; // cima
-  botoes[1] = {pc + bm,      m + bm*2.0f - pc, bm, bm}; // baixo
-  botoes[2] = {pc + bm*2.0f, m + bm - pc,     bm, bm}; // direita
-  botoes[3] = {pc + 0.0f,    m + bm - pc,      bm, bm}; // esquerda
+  botoes[0] = {pc + bm,      m + pc,           bm, bm}; // cima
+  botoes[1] = {pc + bm,      m + bm*2.0f + pc, bm, bm}; // baixo
+  botoes[2] = {pc + bm*2.0f, m + bm + pc,      bm, bm}; // direita
+  botoes[3] = {pc + 0.0f,    m + bm + pc,      bm, bm}; // esquerda
 
   botoes[4] = {pc,        m,        bm, bm}; // noroeste
   botoes[5] = {pc + bm*2, m,        bm, bm}; // nordeste

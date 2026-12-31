@@ -14,6 +14,7 @@ jobs:
       - run: $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "cmake;3.30.3"
       - run: mkdir -p ~/.android && cp debug.keystore ~/.android/
       - run: chmod +x gradlew && ./gradlew assembleDebug
+      - run: mv app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/CFarm.apk
       - uses: actions/upload-artifact@v4
         with:
           name: apk
