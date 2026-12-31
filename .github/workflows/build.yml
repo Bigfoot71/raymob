@@ -12,6 +12,7 @@ jobs:
           distribution: temurin
           java-version: 17
       - run: $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "cmake;3.30.3"
+      - run: mkdir -p ~/.android && cp debug.keystore ~/.android/
       - run: chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
