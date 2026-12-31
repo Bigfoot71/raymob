@@ -9,7 +9,7 @@
 #pragma once
 class PlayerSprites {
 private:
-  int norm;
+  float norm;
   Texture2D dirs[8];
 
 public:

@@ -16,15 +16,15 @@ int main(void) {
   Vector2 player_position = {w/2.0f, h/2.0f};
   Vector2 cam = {w/2.0f, h/2.0f};
   bool acompanhar = true;
-  bool mov = true;
+  bool movi = true;
   short dir = 0;
   
   while (!WindowShouldClose()) {
     // input
     Vector2 ant = player_position;
-    player_position = mov? mov.evento(player_position) : player_position;
-    float dx = player_position.x - antes.x;
-    float dy = player_position.y - antes.y;
+    player_position = movi ? mov.evento(player_position) : player_position;
+    float dx = player_position.x - ant.x;
+    float dy = player_position.y - ant.y;
     if (dy > 0) dir = 0;
     if (dy < 0) dir = 1;
     if (dx > 0) dir = 2;

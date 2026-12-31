@@ -13,7 +13,7 @@ void PlayerSprites::desenhar(short dir, Vector2 pos, bool movi) {
   DrawTexturePro(
       dirs[dir],
       src,
-      (Rectangle){pos.x, pos.y, norm, norm*2},
+      (Rectangle){pos.x, pos.y, norm, norm*2.0f},
       (Vector2){norm/2.0f, norm}, 0.0f,
       WHITE
   );
