@@ -28,7 +28,7 @@ void MoveClass::desenhar() {
   for (int i = 0; i < 8; i++)
     DrawTexturePro(
       tex,
-      (Rectangle){16.0f*i, (unsigned char)(ints[i] ? 16.0f : 0.0f), 16.0f, 16.0f},
+      (Rectangle){16.0f*i, (float)(ints[i] ? 16.0f : 0.0f), 16.0f, 16.0f},
       botoes[i],
       (Vector2){0, 0}, 0.0f,
       (Color){255, 255, 255, (unsigned char)(ints[i] ? 120 : 255)}
@@ -68,6 +68,5 @@ Vector2 MoveClass::evento(Vector2 p) {
   return p;
 }
 void MoveClass::descarregar() {
-  UnloadTexture(on_mov);
-  UnloadTexture(off_mov);
+  UnloadTexture(tex);
 }
