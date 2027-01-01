@@ -41,10 +41,10 @@ public:
 class CameraPr {
 private:
   bool acompanhar = true;
-  
+  int w, h;
 public:
-  CameraPr();
-  void atualizar();
-  Vector2 cam = {w/2.0f, h/2.0f};
+  CameraPr(int w, int h);
+  void atualizar(const Vector2 player_position);
+  Vector2 cam;
   Camera2D camera = {0};
 };

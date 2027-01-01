@@ -47,8 +47,12 @@ Vector2 PlayerG::getDir(MoveClass mov) {
   if (dy < 0 && dx > 0) dir = 7;
   return player_position;
 }
-CameraPr::CameraPr() {}
-void CameraPr::atualizar(int w, int h, const Vector2 player_position) {
+CameraPr::CameraPr(int width, int height) {
+  w = width;
+  h = height;
+  cam = {w/2.0f, h/2.0f}
+}
+void CameraPr::atualizar(const Vector2 player_position) {
   camera.target = acompanhar ? player_position : cam;
   camera.offset = (Vector2){w/2.0f, h/2.0f };
   camera.zoom = 1.0f;

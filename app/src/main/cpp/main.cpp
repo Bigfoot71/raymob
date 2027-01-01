@@ -14,7 +14,7 @@ int main(void) {
   PlayerSprites ps(h);
   MoveClass mov(h); // movimento
   PlayerG pg(h);
-  CameraPr cp();
+  CameraPr cp(w, h);
   
   while (!WindowShouldClose()) {
     Vector2 pp = pg.getDir(mov);
@@ -22,7 +22,7 @@ int main(void) {
     BeginDrawing();
       ClearBackground(BLACK);
       // desenho mapa
-      BeginMode2D(camera);
+      BeginMode2D(cp.camera);
         ps.desenhar(pg.dir, pp, pg.dir + 1 != 0); // player sprite
       EndMode2D();
 
