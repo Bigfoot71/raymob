@@ -1,18 +1,21 @@
 /*
   Esse cabeçalho e respobsavel na ui mobile de movimento
 
-  privado
-    on_mov/off_mov → Texturq das setas
-    botoes         → posicoes na tela
-    ints           → Lista de botoes ativados
+  ==== Classes ====
+    MoveClass → responsavel pela entrada de movimento
+    
+    privado
+      on_mov/off_mov → Texturq das setas
+      botoes         → posicoes na tela
+      ints           → Lista de botoes ativados
 
-  publico
-    evento         → aciona o processo de captar event9 de interacao
-    desenhar       → desenhar na tela
-    descarregar    → descarregar as textura da memoria
+    publico
+      evento         → aciona o processo de captar event9 de interacao
+      desenhar       → desenhar na tela
+      descarregar    → descarregar as textura da memoria
 
-    visivel        → estado boleano dw visibilidade
-    direcao        → direcao do player
+      visivel        → estado boleano dw visibilidade
+      direcao        → direcao do player (id)
 */
 #include "raylib.h"
 #pragma once

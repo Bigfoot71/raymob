@@ -13,33 +13,17 @@ int main(void) {
   // jogador + camera
   PlayerSprites ps(h);
   MoveClass mov(h); // movimento
-  Vector2 player_position = {w/2.0f, h/2.0f};
-  Vector2 cam = {w/2.0f, h/2.0f};
-  bool acompanhar = true;
-  bool movi = true;
-  short dir = 0;
+  PlayerG pg(h);
+  CameraPr cp();
   
   while (!WindowShouldClose()) {
-    // input
-    Vector2 ant = player_position;
-    player_position = movi ? mov.evento(player_position) : player_position;
-    float dx = player_position.x - ant.x;
-    float dy = player_position.y - ant.y;
-    if (dy > 0) dir = 0;
-    if (dy < 0) dir = 1;
-    if (dx > 0) dir = 2;
-    if (dx < 0) dir = 3;
-    
-    Camera2D camera = {0};
-    camera.target = acompanhar ? player_position : cam;
-    camera.offset = (Vector2){ w/2.0f, h/2.0f };
-    camera.zoom = 1.0f;
-
+    Vector2 pp = pg.getDir(mov);
+    cp.atualizar(w, h, pp);
     BeginDrawing();
       ClearBackground(BLACK);
       // desenho mapa
       BeginMode2D(camera);
-        ps.desenhar(dir, player_position, dy != 0 || dx != 0);
+        ps.desenhar(pg.dir, pp, pg.dir + 1 != 0); // player sprite
       EndMode2D();
 
       // === desenho das ui
