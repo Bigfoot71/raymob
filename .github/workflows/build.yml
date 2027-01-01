@@ -1,50 +1,21 @@
-name: Build
-
-on:
-  workflow_dispatch:
-  push:
-    branches:
-      - master
-    tags:
-      - '*'
-  pull_request:
-    branches:
-      - master
-
+name: APK
+on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Check out code
-        uses: actions/checkout@v5
+      - uses: actions/checkout@v4
         with:
-          submodules: true
-
-      - name: Set up Java
-        uses: actions/setup-java@v5
+          submodules: recursive
+      - uses: actions/setup-java@v4
         with:
-          java-version: '8'
-          distribution: 'temurin'
-
-      - name: Set up CMake
-        uses: jwlawson/actions-setup-cmake@v2
+          distribution: temurin
+          java-version: 17
+      - run: $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "cmake;3.30.3"
+      - run: mkdir -p ~/.android && cp debug.keystore ~/.android/
+      - run: chmod +x gradlew && ./gradlew assembleDebug
+      - run: mv app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/CFarm.apk
+      - uses: actions/upload-artifact@v4
         with:
-          cmake-version: '3.30.3'
-
-      - name: Build project
-        run: |
-          chmod +x ./gradlew
-          ./gradlew build
-
-      - name: Upload debug APKs
-        uses: actions/upload-artifact@v4
-        with:
-          name: debug-apks
-          path: ./app/build/outputs/apk/debug/*.apk
-
-      - name: Upload release APKs
-        uses: actions/upload-artifact@v4
-        with:
-          name: release-apks
-          path: ./app/build/outputs/apk/release/*.apk
+          name: apk
+          path: app/build/outputs/apk/debug/*.apk
