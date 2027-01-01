@@ -50,7 +50,7 @@ Vector2 PlayerG::getDir(MoveClass mov) {
 CameraPr::CameraPr(int width, int height) {
   w = width;
   h = height;
-  cam = {w/2.0f, h/2.0f}
+  cam = {width/2.0f, height/2.0f};
 }
 void CameraPr::atualizar(const Vector2 player_position) {
   camera.target = acompanhar ? player_position : cam;
