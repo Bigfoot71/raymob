@@ -18,7 +18,7 @@ int main(void) {
   
   while (!WindowShouldClose()) {
     Vector2 pp = pg.getDir(mov);
-    cp.atualizar(w, h, pp);
+    cp.atualizar(pp);
     BeginDrawing();
       ClearBackground(BLACK);
       // desenho mapa
